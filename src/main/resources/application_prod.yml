@@ -1,0 +1,23 @@
+spring:
+  profiles:
+    active: prod
+    
+    config:
+      activate:
+        on-profile: prod
+
+      datasource:
+        url: jdbc:postgresql://prod-db-host:5432/image_prod_db
+        username: produser
+        password: prodpass
+      jpa:
+        hibernate:
+          ddl-auto: validate
+        show-sql: false
+
+    s3:
+      endpoint: https://s3.amazonaws.com
+      bucket: prod-bucket
+      access-key: ${AWS_ACCESS_KEY}
+      secret-key: ${AWS_SECRET_KEY}
+      region: us-east-1

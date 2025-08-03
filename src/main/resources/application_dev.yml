@@ -1,0 +1,28 @@
+spring:
+  profiles:
+    active: dev # Change to 'prod' in production
+
+    config:
+      activate:
+        on-profile: dev
+
+      datasource:
+        url: jdbc:postgresql://localhost:5432/image_dev_db
+        username: devuser
+        password: devpass
+      jpa:
+        hibernate:
+          ddl-auto: update
+        show-sql: true
+
+      servlet:
+        multipart:
+          max-file-size: 10MB
+          max-request-size: 10MB
+
+    s3:
+      endpoint: http://localhost:9000
+      bucket: dev-bucket
+      access-key: minioadmin
+      secret-key: minioadmin123
+      region: us-east-1
